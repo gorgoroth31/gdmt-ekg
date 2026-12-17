@@ -1,0 +1,103 @@
+\documentclass[conference,a4paper]{IEEEtran}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage[hidelinks]{hyperref}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[backend=biber,style=apa]{biblatex}
+\usepackage{proceedings-wa2027}
+
+\addbibresource{literatur.bib}
+
+\title{Einfluss von Kampfereignissen in Videospielen auf die Herzfrequenz}
+
+\author{%
+\IEEEauthorblockN{Matthias Glenk}
+\IEEEauthorblockA{Studiengang Medizinische Informatik\\Technische Hochschule Ulm\\glenma01@thu.de}
+}
+
+\begin{document}
+
+\maketitle
+
+
+\begin{abstract}
+Diese Untersuchung behandelte den Einfluss von Kampfereignissen in Videospielen auf die Herzfrequenz der spielenden Person und wie sie sich bei Auftreten von bestimmten Ereignissen, wie Tod oder Sieg, ändert. Zusammenfassend wurde erkannt, dass der Verlauf eines Kampfes, insbesondere wenn er stets gleich abläuft, am Verlauf der Herzfrequenz erkannt werden kann. 
+\end{abstract}
+
+\begin{IEEEkeywords}
+Medizinische Informatik, Herzfrequenz, Videospiel
+\end{IEEEkeywords}
+
+\section{Einleitung}
+% Kurze Vorstellung Bedeutung des Themas
+% Am Ende Fragestellungen
+
+Videospiele stellen heute hohe Anforderungen an die Spieler:innen: Sie verlangen durchgehend Aufmerksamkeit, Konzentration und körperliche Bereitschaft, um auf Gefahrensituationen im Spiel reagieren zu können. Diese Anforderungen spiegeln sich auch physiologisch wider. So zeigen Studien, dass E-Sports-Titel wie Fortnite die Herzfrequenz junger Männer während einer Spielsession messbar erhöhen \parencite{valladao2020}. Besonders ausgeprägt ist dieser Effekt bei kampfgetriebenen Spielen, in denen Spieler:innen gegen Gegner mit unterschiedlichen, für jeden Gegner aber wiederkehrenden Mechaniken antreten. Solche Kampfpassagen versetzen die Spieler:innen zeitweise unter physiologischen Stress, der mit einer Ausschüttung von Adrenalin einhergeht. Daraus lässt sich ableiten, dass bestimmte Ereignisse im Spiel zu einer messbaren Veränderung der Herzfrequenz führen. Da Kämpfe in PvE-Spielen (Player vs Environment) häufig nach einem festen, wiederkehrenden Muster ablaufen, ist zudem anzunehmen, dass die Herzfrequenzveränderungen über mehrere Durchgänge desselben Kampfes hinweg vergleichbar sind. \newline
+
+In dieser Untersuchung wird der Verlauf der Herzfrequenz im Kampf 'Trial of the Warrior' aus dem Videospiel 'Hollow Knight' untersucht, um herauszufinden, ob der Verlauf eines Kampfes gegen verschiedene Gegner, inklusive seiner Spielereignisse, an der Änderung der Herzfrequenz visuell erkannt werden kann. 
+
+\section{Methodik}
+ 
+Um zu untersuchen, inwiefern bestimmte Ereignisse in einem Videospiel, wie der Tod des Spielers oder ein Sieg, die Herzfrequenz beeinflussen, wurde eine experimentelle Messung durchgeführt. Die Herzfrequenz wurde mithilfe eines 3-Kanal-EKGs (Creative Medical PC-80B) erfasst, während der Proband den Kampf „Trial of the Warrior" aus dem Videospiel „Hollow Knight" spielte. Dieser Kampf besteht aus insgesamt elf Wellen. Während der Messung wurde zusätzlich der Bildschirm aufgezeichnet, um bei der Auswertung Rückschlüsse auf die Ereignisse im Kampf ziehen zu können.
+Für die graphische Darstellung der Herzfrequenz wurden die .SCP-Daten des EKG-Geräts auf einen Rechner übertragen. Das SCP-Format ist ein binäres Datenformat und dient dem Austausch von Messdaten zwischen digitalen EKG-Geräten und EKG-Host-Systemen, wie etwa Desktop-Anwendungen, zur Darstellung der Herzfrequenz \parencite{trigo_review_2012}.\newline
+
+Damit die Messung möglichst wenig durch andere Faktoren beeinflusst wurde, galt als Einschlusskriterium, dass der Proband in den acht Stunden vor der Versuchsdurchführung kein Koffein zu sich nehmen durfte. Der Versuch wurde nach folgendem Schema durchgeführt:
+\begin{itemize}
+\item Anlegen der Elektroden
+\item Start von Messung und Aufzeichnung
+\item drei Minuten Ruhe, keine Bewegung im Spiel
+\item Start des Kampfes
+\item Pausierung bei Bedarf
+\item Fortsetzung der Aufzeichnung bis zum Sieg im Kampf
+\item drei Minuten Ruhe
+\end{itemize}
+Die Auswertung der Herzfrequenz erfolgte über eine eigens entwickelte Anwendung, die mithilfe von KI erstellt wurde. Die .SCP-Dateien werden dabei über eine Web-Oberfläche hochgeladen; die Herzfrequenz wird anhand des Pan-Tompkins-Algorithmus über die Zeit berechnet und anschließend graphisch dargestellt \parencite{pantompkins}.
+
+
+\section{Ergebnisse}
+% Nur die Ergebnisse bzw. Messungen aufbereitet, keinerlei Wertung und keine Zitate! Einfach nur beschreiben ohne Wertung.
+Die durchgeführte Messung dauerte insgesamt genau 24 Minuten, wobei folgende Spielereignisse gemessen wurden, die in 5 Bereiche aufgeteilt werden können:
+
+\begin{itemize}
+    \item 0:00: Beginn der Aufzeichnung (ab hier Bereich I)
+    \item 3:00: Kampfbeginn (ab hier Bereich II)
+    \item 8:00: 1. Tod in Welle 8 (ab hier Bereich III)
+    \item 13:00: 2. Tod in Welle 8 (ab hier Bereich IV)
+    \item 20:50: Sieg über die finale Welle (ab hier Bereich V)
+    \item 24:00 Ende der Aufzeichnung
+\end{itemize}
+
+Gemessen wurden insgesamt 1599 Herzschläge mit der minimalen Herzfrequenz von 59 und der maximalen Herzfrequenz von 90 und einem Mittelwert von 73 Schlägen pro Minute.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{img/Herzfrequenz (45 sek Filter) - Ereignisse.png}    
+    \caption{Rohdaten aus dem EKG-Gerät mit 45-Sekunden Filter. Die grauen Ausschläge zeigen die tatsächliche Herzfrequenz}
+    \label{fig:datengraph}
+\end{figure}
+
+\section{Diskussion}
+
+Wie in Abbildung \ref{fig:datengraph} zu erkennen ist, bleibt die Herzfrequenz zu Beginn der Messung in Bereich I weitgehend konstant, bevor sie kurz vor Kampfbeginn deutlich ansteigt. Dies lässt sich dadurch erklären, dass sich beim Probanden eine zunehmende Anspannung aufgebaut hat, je näher der Kampf rückte. Ihren Höhepunkt erreicht die Herzfrequenz in Bereich II, dem Beginn des Kampfes.
+Der Anstieg der Herzfrequenz nach dem Maximum in Bereich II lässt sich gut mit dem Anstieg in Bereich III vergleichen, da in beiden Bereichen derselbe Kampfablauf stattfindet. Auch das Absinken der Herzfrequenz am Ende beider Bereiche verläuft sehr ähnlich, was ebenfalls auf den identischen Kampfablauf zurückzuführen ist. 
+
+Warum das Absinken der Herzfrequenz jeweils mit dem kurz darauf folgenden Tod des Probanden zusammenhängt, konnte hingegen nicht geklärt werden. Eine ähnliche, allerdings abgeschwächte Verlaufsform zeigt sich in Bereich IV: Da der Proband hier bereits Erfahrung mit den vorangegangenen Wellen gesammelt hatte, zeigt der erste Abschnitt dieses Bereichs keine stärkeren Schwankungen, sondern nur einen gleichmäßigen Anstieg der Herzfrequenz.
+
+Der Sieg des Spielers zu Beginn von Bereich V hebt sich im Messverlauf deutlich ab: Die Ausschläge der Herzfrequenz (graue Zacken) weichen hier deutlich weniger vom 45-Sekunden-Mittelwert ab als während des Kampfes (Bereiche II bis IV), wo eine starke Abweichung erkennbar ist. Nach dem Sieg stabilisiert sich die Herzfrequenz um den Mittelwert.
+
+
+\section{Fazit}
+
+Die durchgeführte Messung zeigt, dass sich einzelne Kampfereignisse in Videospielen nur bedingt anhand der Herzfrequenz erkennen lassen. Am deutlichsten heben sich zwei Ereignisse ab: der Kampfbeginn, bei dem die Herzfrequenz ihr Maximum erreicht, und der Sieg, nach dem sich die Herzfrequenz stabilisiert und deutlich geringere Schwankungen aufweist als während des laufenden Kampfes. Damit bestätigen die Ergebnisse die eingangs formulierte Vermutung, dass bestimmte Ereignisse im Spiel zu messbaren Veränderungen der Herzfrequenz führen.
+
+Auch die Annahme, dass wiederkehrende Kampfabschnitte zu vergleichbaren Herzfrequenzverläufen führen, wurde durch die Ähnlichkeit der Bereiche II und III weitgehend gestützt. Nicht vollständig klären ließ sich hingegen das Absinken der Herzfrequenz unmittelbar vor dem Tod des Probanden. Insgesamt deuten die Ergebnisse darauf hin, dass physiologische Messungen wie die Herzfrequenz grundsätzlich geeignet sind, um zentrale Ereignisse im Spielverlauf nachvollziehbar zu machen, ihre Aussagekraft jedoch an Grenzen stößt, wenn es um die Unterscheidung einzelner, kurzfristiger Kampfereignisse geht.
+
+\printbibliography
+
+\vspace{1em}
+\noindent\footnotesize Copyright © 2027 Technische Hochschule Ulm. Alle Rechte vorbehalten.
+
+\end{document}

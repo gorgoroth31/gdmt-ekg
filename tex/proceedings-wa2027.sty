@@ -1,0 +1,22 @@
+% proceedings-wa2027.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{proceedings-wa2027}
+
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{xcolor}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\textbf{Proceedings "Grundlagen der Medizintechnik" 2027}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\makeatletter
+\def\ps@IEEEtitlepagestyle{
+  \def\@oddhead{\hfill\textbf{Proceedings "Grundlagen der Medizintechnik"  2027}\hfill}
+  \def\@evenhead{\@oddhead}
+  \def\@oddfoot{\hfill Copyright © 2027 Technische Hochschule Ulm. Alle Rechte vorbehalten.\hfill}
+  \def\@evenfoot{\@oddfoot}
+}
+\makeatother
